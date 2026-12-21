@@ -1,61 +1,204 @@
-# Spring Boot Warehouse (Склад)
 
-REST API сервис для управления складским учетом на базе **Spring Boot**, построенный с использованием Maven. Для сборки и запуска требуется **Java 17** или новее.
 
-## Запуск приложения локально
+# Warehouse Management System
 
-1. **Клонируйте репозиторий:**
-   ```bash
-   git clone https://github.com
-   cd spring-boot-warehouse
-   ```
+A web-based warehouse management application developed with Java and Spring Boot. The system provides tools for managing products, monitoring stock levels, recording warehouse operations, and maintaining operation history.
 
-2. **Очистка и сборка проекта (Maven):**
-   При внесении изменений в Java-код или конфигурацию перед запуском рекомендуется очистить старую сборку и пересобрать проект:
-   ```bash
-   ./mvnw clean compile
-   ```
-   *(Если вы работаете в IntelliJ IDEA и изменили зависимости в `pom.xml`, нажмите кнопку **Reload All Maven Projects** во вкладке Maven справа, чтобы применить изменения).*
+The project was developed as a practical application to demonstrate Java backend development, database integration, MVC architecture, and web application security.
 
-3. **Запуск сервера:**
-   * Запуск с предварительной очисткой:
-     ```bash
-     ./mvnw clean spring-boot:run
-     ```
-   * Обычный запуск (если код не менялся):
-     ```bash
-     ./mvnw spring-boot:run
-     ```
+## Features
 
-4. **Проверьте работу:**
-   По умолчанию приложение доступно по адресу `http://localhost:8080` *(или укажите актуальный порт, если меняли его в `application.properties`)*.
+- **Product Management** — product catalog with names, descriptions, prices, article codes, categories, brands, and country of origin.
+- **Stock Management** — monitoring product quantities in warehouse storage.
+- **Goods Receipt** — recording incoming goods and increasing stock levels.
+- **Goods Shipment** — recording outgoing goods and decreasing stock levels.
+- **Inventory Management** — updating stock quantities based on inventory results.
+- **Operation History** — tracking warehouse transactions and operation details.
+- **User Management** — managing application users.
+- **Authentication and Authorization** — access control based on user roles.
+- **Data Validation** — validating input data and preventing invalid warehouse operations.
 
-## Конфигурация базы данных
+## Technology Stack
 
-* **По умолчанию (H2):** Приложение использует встроенную базу данных в памяти (H2), которая автоматически заполняется тестовыми данными при старте. Консоль базы доступна по адресу `http://localhost:8080/h2-console` (URL вида `jdbc:h2:mem:<uuid>` выводится в лог при запуске).
-* **MySQL / PostgreSQL:** Поддерживается переключение на внешние БД через профили Spring (`spring.profiles.active=mysql` или `spring.profiles.active=postgres`). Контейнеры можно поднять с помощью файла `docker-compose.yml`:
-  ```bash
-  docker compose up mysql
-  # или
-  docker compose up postgres
-  ```
+### Backend
+- Java 17
+- Spring Boot 4.0.3
+- Spring MVC
+- Spring Data JPA
+- Hibernate ORM
+- Spring Security
+- Spring Boot Validation
+- Spring Boot Actuator
+- Spring Boot Cache
 
-## Основные эндпоинты (для тестирования в Postman)
+### Database
+- MySQL
+- MySQL Connector/J 8.3.0
+- PostgreSQL JDBC Driver
+- H2 Database
 
-| Метод | URL | Описание |
-| :--- | :--- | :--- |
-| `GET` | `/api/items` | Получить список всех товаров на складе |
-| `GET` | `/api/items/{id}` | Получить данные о товаре по ID |
-| `POST` | `/api/items` | Добавить новый товар на склад |
-| `PUT` | `/api/items/{id}` | Обновить остатки или параметры товара |
-| `DELETE` | `/api/items/{id}` | Удалить товар со склада |
+### Frontend
+- Thymeleaf
+- HTML5
+- CSS3
+- JavaScript
+- Bootstrap 5.3.8
+- Font Awesome 4.7.0
 
-## Сборка JAR и Docker-образа
-* Собрать исполняемый JAR-файл:
-  ```bash
-  ./mvnw clean package
-  ```
-* Собрать Docker-образ (при наличии запущенного Docker-демона):
-  ```bash
-  ./mvnw spring-boot:build-image
-  ```
+### Build and Testing
+- Apache Maven
+- Maven Wrapper
+- JUnit 5
+- Spring Boot Test
+- Testcontainers
+- MySQL Testcontainers
+- JaCoCo
+
+## Application Structure
+
+The application follows the Spring MVC architecture.
+
+```text
+Controller
+    |
+    v
+Service Layer
+    |
+    v
+Repository Layer
+    |
+    v
+Database
+```
+
+- **Controllers** handle HTTP requests and coordinate application functionality.
+- **Services** implement business logic and warehouse operation rules.
+- **Repositories** provide database access through Spring Data JPA.
+- **Entities** represent application data and database relationships.
+- **Thymeleaf Templates** render the web interface.
+
+## Database
+
+The application uses a MySQL relational database.
+
+Main database tables:
+
+| Table | Description |
+|---|---|
+| `roles` | User roles |
+| `users` | Application users |
+| `warehouses` | Warehouse information |
+| `products` | Product catalog |
+| `stocks` | Product quantities in warehouses |
+| `stock_operations` | Warehouse operation records |
+| `operation_items` | Details of individual operation items |
+
+## Getting Started
+
+### Prerequisites
+
+Make sure the following software is installed:
+
+- Java 17
+- MySQL Server
+- Git
+- Maven (optional, since the project includes Maven Wrapper)
+
+### Clone the Repository
+
+```bash
+git clone YOUR_REPOSITORY_URL
+cd sklad
+```
+
+Replace `YOUR_REPOSITORY_URL` with the actual GitHub repository URL.
+
+### Configure the Database
+
+Create a MySQL database:
+
+```sql
+CREATE DATABASE warehouse;
+```
+
+Configure the database connection in `src/main/resources/application.properties`:
+
+```properties
+spring.datasource.url=jdbc:mysql://localhost:3306/warehouse?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+spring.datasource.username=root
+spring.datasource.password=root
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+spring.jpa.hibernate.ddl-auto=none
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+spring.jpa.database-platform=org.hibernate.dialect.MySQLDialect
+
+spring.sql.init.mode=never
+```
+
+Use your own MySQL credentials. For production environments, credentials should be stored in environment variables or a secure configuration rather than committed to the repository.
+
+The database schema must be created before running the application.
+
+### Build the Application
+
+```bash
+./mvnw clean compile
+```
+
+On Windows Command Prompt:
+
+```cmd
+mvnw.cmd clean compile
+```
+
+### Run the Application
+
+```bash
+./mvnw spring-boot:run
+```
+
+On Windows Command Prompt:
+
+```cmd
+mvnw.cmd spring-boot:run
+```
+
+After startup, open:
+
+[http://localhost:8080](http://localhost:8080)
+
+## Testing
+
+Run the test suite:
+
+```bash
+./mvnw test
+```
+
+Run the application build:
+
+```bash
+./mvnw clean package
+```
+
+## Project Goals
+
+This project demonstrates practical experience with:
+
+- Java application development
+- Spring Boot and Spring MVC
+- Object-relational mapping with JPA and Hibernate
+- Relational database design
+- CRUD operations
+- Business logic implementation
+- Authentication and role-based authorization
+- Server-side web development with Thymeleaf
+- Maven-based project management
+- Application debugging and testing
+
+## Author
+
+Java Developer Portfolio Project
+
