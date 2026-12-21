@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::body}, 'operations')}">
+
+<body>
+
+    <h2 class="mb-4">История складских операций</h2>
+
+    <div class="card">
+        <div class="card-body">
+
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>№ операции</th>
+                        <th>Дата и время</th>
+                        <th>Тип операции</th>
+                        <th>ID пользователя</th>
+                        <th>Склад</th>
+                        <th>Примечание</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="operation : ${operations}">
+                        <td th:text="${operation.id}"></td>
+
+                        <td th:text="${operation.operationDate != null
+                            ? #temporals.format(operation.operationDate, 'dd.MM.yyyy HH:mm')
+                            : '-'}">
+                        </td>
+
+                        <td>
+                            <span th:if="${operation.type == 'RECEIPT'}"
+                                  class="badge bg-success">
+                                Поступление
+                            </span>
+
+                            <span th:if="${operation.type == 'SHIPMENT'}"
+                                  class="badge bg-primary">
+                                Отгрузка
+                            </span>
+
+                            <span th:if="${operation.type != 'RECEIPT'
+                                and operation.type != 'SHIPMENT'}"
+                                  class="badge bg-secondary"
+                                  th:text="${operation.type}">
+                            </span>
+                        </td>
+
+                        <td th:text="${operation.userId}"></td>
+                        <td th:text="${operation.warehouseId}"></td>
+                        <td th:text="${operation.note != null
+                            ? operation.note : '-'}">
+                        </td>
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(operations)}">
+                        <td colspan="6" class="text-center">
+                            Операции пока отсутствуют
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</body>
+</html>

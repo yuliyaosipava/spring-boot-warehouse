@@ -1,0 +1,163 @@
+*** Begin Patch
+*** Add File: src/main/java/org/springframework/samples/shop/catalog/model/Role.java
++package org.springframework.samples.shop.catalog.model;
++
++import jakarta.persistence.*;
++
++@Entity
++public class Role {
++
++    @Id
++    @GeneratedValue(strategy = GenerationType.IDENTITY)
++    private Integer id;
++
++    private String name;
++
++    public Integer getId() {
++        return id;
++    }
++
++    public String getName() {
++        return name;
++    }
++
++    public void setName(String name) {
++        this.name = name;
++    }
++}
++
+*** End Patch
+*** Begin Patch
+*** Add File: src/main/java/org/springframework/samples/shop/catalog/model/Cart.java
++package org.springframework.samples.shop.catalog.model;
++
++import java.util.LinkedHashMap;
++import java.util.Map;
++import java.util.stream.Collectors;
++
++public class Cart {
++
++    private final Map<Integer, Integer> items = new LinkedHashMap<>();
++
++    public Map<Integer, Integer> getItems() {
++        return items;
++    }
++
++    public void add(Integer bookId) {
++        items.merge(bookId, 1, Integer::sum);
++    }
++
++    public void clear() {
++        items.clear();
++    }
++
++    public Map<Book, Integer> getItemsWithBooks(org.springframework.samples.shop.catalog.service.BookService bookService) {
++        return items.entrySet().stream()
++                .flatMap(e -> bookService.findById(e.getKey()).stream()
++                        .map(b -> new java.util.AbstractMap.SimpleEntry<>(b, e.getValue())))
++                .collect(Collectors.toMap(entry -> entry.getKey(), entry -> entry.getValue(), (a, b) -> a, LinkedHashMap::new));
++    }
++}
++
+*** End Patch
+*** Begin Patch
+*** Update File: src/main/java/org/springframework/samples/shop/catalog/AuthController.java
+@@
+-package org.springframework.samples.shop.catalog;
++package org.springframework.samples.shop.catalog;
++
++import org.springframework.samples.shop.catalog.repository.UserRepository;
++import org.springframework.samples.shop.catalog.repository.RoleRepository;
++import org.springframework.samples.shop.catalog.model.User;
++import org.springframework.samples.shop.catalog.model.Role;
+*** End Patch
+*** Begin Patch
+*** Update File: src/main/java/org/springframework/samples/shop/catalog/AuthorController.java
+@@
+-package org.springframework.samples.shop.catalog;
++package org.springframework.samples.shop.catalog;
++
++import org.springframework.samples.shop.catalog.repository.AuthorRepository;
++import org.springframework.samples.shop.catalog.model.Author;
+*** End Patch
+*** Begin Patch
+*** Update File: src/main/java/org/springframework/samples/shop/catalog/BooksController.java
+@@
+-package org.springframework.samples.shop.catalog;
++package org.springframework.samples.shop.catalog;
++
++import org.springframework.samples.shop.catalog.repository.BookRepository;
++import org.springframework.samples.shop.catalog.model.Book;
+*** End Patch
+*** Begin Patch
+*** Update File: src/main/java/org/springframework/samples/shop/catalog/SearchBooksController.java
+@@
+-package org.springframework.samples.shop.catalog;
++package org.springframework.samples.shop.catalog;
++
++import org.springframework.samples.shop.catalog.repository.BookRepository;
++import org.springframework.samples.shop.catalog.model.Book;
+*** End Patch
+*** Begin Patch
+*** Update File: src/main/java/org/springframework/samples/shop/catalog/OrdersController.java
+@@
+-package org.springframework.samples.shop.catalog;
++package org.springframework.samples.shop.catalog;
++
++import org.springframework.samples.shop.catalog.repository.OrderRepository;
++import org.springframework.samples.shop.catalog.repository.BookRepository;
++import org.springframework.samples.shop.catalog.model.Order;
++import org.springframework.samples.shop.catalog.model.Book;
+*** End Patch
+*** Begin Patch
+*** Update File: src/main/java/org/springframework/samples/shop/catalog/UserService.java
+@@
+-package org.springframework.samples.shop.catalog;
++package org.springframework.samples.shop.catalog;
++
++import org.springframework.samples.shop.catalog.repository.UserRepository;
++import org.springframework.samples.shop.catalog.repository.RoleRepository;
++import org.springframework.samples.shop.catalog.model.User;
++import org.springframework.samples.shop.catalog.model.Role;
+*** End Patch
+*** Begin Patch
+*** Update File: src/main/java/org/springframework/samples/shop/catalog/service/BookService.java
+@@
+-package org.springframework.samples.shop.catalog.service;
++package org.springframework.samples.shop.catalog.service;
++
++import org.springframework.samples.shop.catalog.repository.BookRepository;
++import org.springframework.samples.shop.catalog.repository.AuthorRepository;
++import org.springframework.samples.shop.catalog.model.Book;
++import org.springframework.samples.shop.catalog.model.Author;
+*** End Patch
+*** Begin Patch
+*** Update File: src/main/java/org/springframework/samples/shop/catalog/repository/OrderRepository.java
+@@
+-package org.springframework.samples.shop.catalog.repository;
++package org.springframework.samples.shop.catalog.repository;
++
++import org.springframework.samples.shop.catalog.model.Order;
+@@
+-public interface OrderRepository extends JpaRepository<Order, Integer> {
++public interface OrderRepository extends JpaRepository<Order, Integer> {
+*** End Patch
+*** Begin Patch
+*** Update File: src/main/java/org/springframework/samples/shop/catalog/repository/RoleRepository.java
+@@
+-package org.springframework.samples.shop.catalog.repository;
++package org.springframework.samples.shop.catalog.repository;
++
++import org.springframework.samples.shop.catalog.model.Role;
+@@
+-public interface RoleRepository extends JpaRepository<Role, Long> {
+-
+-        Optional<Role> findByName(String name);
+-
++public interface RoleRepository extends JpaRepository<Role, Integer> {
++
++        Optional<Role> findByName(String name);
++
+ }
+*** End Patch
+

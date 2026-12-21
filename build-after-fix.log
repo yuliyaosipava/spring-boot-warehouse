@@ -1,0 +1,501 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------< org.springframework.samples:spring-shop >------------
+[INFO] Building shop 4.0.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.2:enforce (enforce-java) @ spring-shop ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] 
+[INFO] --- spring-javaformat:0.0.47:validate (default) @ spring-shop ---
+[INFO] 
+[INFO] --- checkstyle:3.6.0:check (nohttp-checkstyle-validation) @ spring-shop ---
+[INFO] You have 0 Checkstyle violations.
+[INFO] 
+[INFO] --- jacoco:0.8.14:prepare-agent (default) @ spring-shop ---
+[INFO] argLine set to -javaagent:C:\\Users\\User\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.14\\org.jacoco.agent-0.8.14-runtime.jar=destfile=C:\\Users\\User\\Documents\\GitHub\\spring-shop\\target\\jacoco.exec
+[INFO] 
+[INFO] --- git-commit-id:9.0.2:revision (default) @ spring-shop ---
+[INFO] dotGitDirectory 'C:\Users\User\Documents\GitHub\spring-shop\.git'
+[INFO] Collected git.build.user.name with value 
+[INFO] Collected git.build.user.email with value 
+[INFO] Collected git.branch with value main
+[INFO] Collected git.commit.id.describe with value edf4db2-dirty
+[INFO] Collected git.commit.id.describe-short with value edf4db2-dirty
+[INFO] Collected git.commit.id with value edf4db28affcc4741c79850a3d95bc3f177b5ff9
+[INFO] Collected git.commit.id.abbrev with value edf4db2
+[INFO] Collected git.dirty with value true
+[INFO] Collected git.commit.user.name with value Patrick Baumgartner
+[INFO] Collected git.commit.user.email with value contact@patbaumgartner.com
+[INFO] Collected git.commit.message.full with value Update MySQL and PostgreSQL Docker images to latest versions
+
+Signed-off-by: Patrick Baumgartner <contact@patbaumgartner.com>
+[INFO] Collected git.commit.message.short with value Update MySQL and PostgreSQL Docker images to latest versions
+[INFO] Collected git.commit.time with value 2026-03-11T10:09:31+03:00
+[INFO] Collected git.commit.author.time with value 2026-03-07T20:53:21+03:00
+[INFO] Collected git.commit.committer.time with value 2026-03-11T10:09:31+03:00
+[INFO] Collected git.remote.origin.url with value https://github.com/spring-projects/spring-shop.git
+[INFO] Collected git.tags with value 
+[INFO] Collected git.tag with value 
+[INFO] Collected git.closest.tag.name with value 
+[INFO] Collected git.closest.tag.commit.count with value 
+[INFO] Collected git.total.commit.count with value 1023
+[INFO] Collected git.local.branch.ahead with value 0
+[INFO] Collected git.local.branch.behind with value 0
+[INFO] Collected git.build.time with value 2024-11-28T17:37:52+03:00
+[INFO] Collected git.build.version with value 4.0.0-SNAPSHOT
+[INFO] Collected git.build.host with value 528-4252-osipova
+[INFO] including property 'git.tags' in results
+[INFO] including property 'git.build.version' in results
+[INFO] including property 'git.branch' in results
+[INFO] including property 'git.build.host' in results
+[INFO] including property 'git.commit.id' in results
+[INFO] including property 'git.commit.user.email' in results
+[INFO] including property 'git.local.branch.behind' in results
+[INFO] including property 'git.commit.author.time' in results
+[INFO] including property 'git.build.user.name' in results
+[INFO] including property 'git.dirty' in results
+[INFO] including property 'git.closest.tag.commit.count' in results
+[INFO] including property 'git.commit.user.name' in results
+[INFO] including property 'git.commit.id.abbrev' in results
+[INFO] including property 'git.commit.id.describe-short' in results
+[INFO] including property 'git.total.commit.count' in results
+[INFO] including property 'git.commit.id.describe' in results
+[INFO] including property 'git.build.user.email' in results
+[INFO] including property 'git.commit.message.short' in results
+[INFO] including property 'git.commit.committer.time' in results
+[INFO] including property 'git.tag' in results
+[INFO] including property 'git.closest.tag.name' in results
+[INFO] including property 'git.local.branch.ahead' in results
+[INFO] including property 'git.commit.time' in results
+[INFO] including property 'git.build.time' in results
+[INFO] including property 'git.commit.message.full' in results
+[INFO] including property 'git.remote.origin.url' in results
+[INFO] Reading existing properties file [C:\Users\User\Documents\GitHub\spring-shop\target\classes\git.properties] (for project shop)...
+[INFO] Properties file [C:\Users\User\Documents\GitHub\spring-shop\target\classes\git.properties] is up-to-date (for module shop)...
+[INFO] 
+[INFO] --- spring-boot:4.0.3:build-info (default) @ spring-shop ---
+[INFO] 
+[INFO] --- cyclonedx:2.9.1:makeAggregateBom (default) @ spring-shop ---
+[INFO] CycloneDX: Resolving Dependencies
+[INFO] CycloneDX: Creating BOM version 1.6 with 115 component(s)
+[INFO] CycloneDX: Writing and validating BOM (JSON): C:\Users\User\Documents\GitHub\spring-shop\target\classes\META-INF\sbom\application.cdx.json
+[WARNING] Unknown keyword meta:enum - you should define your own Meta Schema. If the keyword is irrelevant for validation, just use a NonValidationKeyword or if it should generate annotations AnnotationKeyword
+[WARNING] Unknown keyword deprecated - you should define your own Meta Schema. If the keyword is irrelevant for validation, just use a NonValidationKeyword or if it should generate annotations AnnotationKeyword
+[INFO]            attaching as spring-shop-4.0.0-SNAPSHOT-cyclonedx.json
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ spring-shop ---
+[INFO] Copying 3 resources from src\main\resources to target\classes
+[INFO] Copying 58 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ spring-shop ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 46 source files with javac [debug parameters release 17] to target\classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/repository/RoleRepository.java:[9,55] cannot find symbol
+  symbol: class Role
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/repository/RoleRepository.java:[11,18] cannot find symbol
+  symbol:   class Role
+  location: interface org.springframework.samples.shop.catalog.repository.RoleRepository
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/AuthorController.java:[17,23] cannot find symbol
+  symbol:   class AuthorRepository
+  location: class org.springframework.samples.shop.catalog.AuthorController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/AuthorController.java:[19,33] cannot find symbol
+  symbol:   class AuthorRepository
+  location: class org.springframework.samples.shop.catalog.AuthorController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/AuthorController.java:[44,34] cannot find symbol
+  symbol:   class Author
+  location: class org.springframework.samples.shop.catalog.AuthorController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/BooksController.java:[15,23] cannot find symbol
+  symbol:   class BookRepository
+  location: class org.springframework.samples.shop.catalog.BooksController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/BooksController.java:[17,32] cannot find symbol
+  symbol:   class BookRepository
+  location: class org.springframework.samples.shop.catalog.BooksController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/CheckoutController.java:[17,23] cannot find symbol
+  symbol:   class BookService
+  location: class org.springframework.samples.shop.catalog.CheckoutController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/CheckoutController.java:[19,23] cannot find symbol
+  symbol:   class OrderService
+  location: class org.springframework.samples.shop.catalog.CheckoutController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/CheckoutController.java:[21,35] cannot find symbol
+  symbol:   class BookService
+  location: class org.springframework.samples.shop.catalog.CheckoutController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/CheckoutController.java:[21,60] cannot find symbol
+  symbol:   class OrderService
+  location: class org.springframework.samples.shop.catalog.CheckoutController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/CheckoutController.java:[27,16] cannot find symbol
+  symbol:   class Cart
+  location: class org.springframework.samples.shop.catalog.CheckoutController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/CheckoutController.java:[32,60] cannot find symbol
+  symbol:   class Cart
+  location: class org.springframework.samples.shop.catalog.CheckoutController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/CheckoutController.java:[48,62] cannot find symbol
+  symbol:   class Cart
+  location: class org.springframework.samples.shop.catalog.CheckoutController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/OrdersController.java:[16,23] cannot find symbol
+  symbol:   class OrderRepository
+  location: class org.springframework.samples.shop.catalog.OrdersController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/OrdersController.java:[18,23] cannot find symbol
+  symbol:   class BookRepository
+  location: class org.springframework.samples.shop.catalog.OrdersController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/OrdersController.java:[20,33] cannot find symbol
+  symbol:   class OrderRepository
+  location: class org.springframework.samples.shop.catalog.OrdersController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/OrdersController.java:[20,66] cannot find symbol
+  symbol:   class BookRepository
+  location: class org.springframework.samples.shop.catalog.OrdersController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/OrdersController.java:[49,33] cannot find symbol
+  symbol:   class Order
+  location: class org.springframework.samples.shop.catalog.OrdersController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/SearchBooksController.java:[13,23] cannot find symbol
+  symbol:   class BookRepository
+  location: class org.springframework.samples.shop.catalog.SearchBooksController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/SearchBooksController.java:[15,38] cannot find symbol
+  symbol:   class BookRepository
+  location: class org.springframework.samples.shop.catalog.SearchBooksController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/UserService.java:[10,23] cannot find symbol
+  symbol:   class UserRepository
+  location: class org.springframework.samples.shop.catalog.UserService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/UserService.java:[12,23] cannot find symbol
+  symbol:   class RoleRepository
+  location: class org.springframework.samples.shop.catalog.UserService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/UserService.java:[16,28] cannot find symbol
+  symbol:   class UserRepository
+  location: class org.springframework.samples.shop.catalog.UserService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/UserService.java:[16,59] cannot find symbol
+  symbol:   class RoleRepository
+  location: class org.springframework.samples.shop.catalog.UserService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/UserService.java:[23,16] cannot find symbol
+  symbol:   class User
+  location: class org.springframework.samples.shop.catalog.UserService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/service/BookService.java:[12,23] cannot find symbol
+  symbol:   class BookRepository
+  location: class org.springframework.samples.shop.catalog.service.BookService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/service/BookService.java:[14,23] cannot find symbol
+  symbol:   class AuthorRepository
+  location: class org.springframework.samples.shop.catalog.service.BookService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/service/BookService.java:[17,28] cannot find symbol
+  symbol:   class BookRepository
+  location: class org.springframework.samples.shop.catalog.service.BookService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/service/BookService.java:[17,59] cannot find symbol
+  symbol:   class AuthorRepository
+  location: class org.springframework.samples.shop.catalog.service.BookService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/service/BookService.java:[23,21] cannot find symbol
+  symbol:   class Book
+  location: class org.springframework.samples.shop.catalog.service.BookService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/service/BookService.java:[28,25] cannot find symbol
+  symbol:   class Book
+  location: class org.springframework.samples.shop.catalog.service.BookService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/service/BookService.java:[33,26] cannot find symbol
+  symbol:   class Book
+  location: class org.springframework.samples.shop.catalog.service.BookService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/service/BookService.java:[33,16] cannot find symbol
+  symbol:   class Book
+  location: class org.springframework.samples.shop.catalog.service.BookService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/service/BookService.java:[49,21] cannot find symbol
+  symbol:   class Book
+  location: class org.springframework.samples.shop.catalog.service.BookService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/repository/OrderRepository.java:[9,56] cannot find symbol
+  symbol: class Order
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/repository/OrderRepository.java:[11,14] cannot find symbol
+  symbol:   class Order
+  location: interface org.springframework.samples.shop.catalog.repository.OrderRepository
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/repository/OrderRepository.java:[13,14] cannot find symbol
+  symbol:   class Order
+  location: interface org.springframework.samples.shop.catalog.repository.OrderRepository
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/service/AuthorService.java:[12,23] cannot find symbol
+  symbol:   class AuthorRepository
+  location: class org.springframework.samples.shop.catalog.service.AuthorService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/service/AuthorService.java:[14,30] cannot find symbol
+  symbol:   class AuthorRepository
+  location: class org.springframework.samples.shop.catalog.service.AuthorService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/service/AuthorService.java:[19,21] cannot find symbol
+  symbol:   class Author
+  location: class org.springframework.samples.shop.catalog.service.AuthorService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/service/AuthorService.java:[24,25] cannot find symbol
+  symbol:   class Author
+  location: class org.springframework.samples.shop.catalog.service.AuthorService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/service/AuthorService.java:[29,28] cannot find symbol
+  symbol:   class Author
+  location: class org.springframework.samples.shop.catalog.service.AuthorService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/service/AuthorService.java:[29,16] cannot find symbol
+  symbol:   class Author
+  location: class org.springframework.samples.shop.catalog.service.AuthorService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/service/AuthorService.java:[39,21] cannot find symbol
+  symbol:   class Author
+  location: class org.springframework.samples.shop.catalog.service.AuthorService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/AuthController.java:[43,54] incompatible types: java.util.Optional<Role> cannot be converted to org.springframework.samples.shop.catalog.model.Role
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/AuthorController.java:[31,17] cannot find symbol
+  symbol:   class Author
+  location: class org.springframework.samples.shop.catalog.AuthorController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/AuthorController.java:[39,50] cannot find symbol
+  symbol:   class Author
+  location: class org.springframework.samples.shop.catalog.AuthorController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/AuthorController.java:[51,17] cannot find symbol
+  symbol:   class Author
+  location: class org.springframework.samples.shop.catalog.AuthorController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/BooksController.java:[29,17] cannot find symbol
+  symbol:   class Book
+  location: class org.springframework.samples.shop.catalog.BooksController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/CheckoutController.java:[28,28] cannot find symbol
+  symbol:   class Cart
+  location: class org.springframework.samples.shop.catalog.CheckoutController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/CheckoutController.java:[34,21] cannot find symbol
+  symbol:   class Book
+  location: class org.springframework.samples.shop.catalog.CheckoutController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/CheckoutController.java:[40,50] incompatible types: cannot infer type-variable(s) T,K,U,M,K,V
+    (argument mismatch; invalid method reference
+      method getKey in interface java.util.Map.Entry<K,V> cannot be applied to given types
+        required: no arguments
+        found:    java.lang.Object
+        reason: actual and formal argument lists differ in length)
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/OrdersController.java:[33,49] cannot find symbol
+  symbol:   class Order
+  location: class org.springframework.samples.shop.catalog.OrdersController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/OrdersController.java:[40,17] cannot find symbol
+  symbol:   class Order
+  location: class org.springframework.samples.shop.catalog.OrdersController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/OrdersController.java:[62,17] cannot find symbol
+  symbol:   class Order
+  location: class org.springframework.samples.shop.catalog.OrdersController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/SearchBooksController.java:[26,22] cannot find symbol
+  symbol:   class Book
+  location: class org.springframework.samples.shop.catalog.SearchBooksController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/UserService.java:[27,17] cannot find symbol
+  symbol:   class User
+  location: class org.springframework.samples.shop.catalog.UserService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/UserService.java:[27,33] cannot find symbol
+  symbol:   class User
+  location: class org.springframework.samples.shop.catalog.UserService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/UserService.java:[32,17] cannot find symbol
+  symbol:   class Role
+  location: class org.springframework.samples.shop.catalog.UserService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/UserService.java:[41,17] cannot find symbol
+  symbol:   class User
+  location: class org.springframework.samples.shop.catalog.UserService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/UserService.java:[43,17] cannot find symbol
+  symbol:   class Role
+  location: class org.springframework.samples.shop.catalog.UserService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/model/Cart.java:[33,33] incompatible types: cannot infer type-variable(s) capture#1 of ?,T,K,U,M,K,V
+    (argument mismatch; invalid method reference
+      method getKey in interface java.util.Map.Entry<K,V> cannot be applied to given types
+        required: no arguments
+        found:    java.lang.Object
+        reason: actual and formal argument lists differ in length)
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/service/BookService.java:[37,25] cannot find symbol
+  symbol:   class Author
+  location: class org.springframework.samples.shop.catalog.service.BookService
+[INFO] 64 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  8.567 s
+[INFO] Finished at: 2026-04-08T17:01:46+03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.14.1:compile (default-compile) on project spring-shop: Compilation failure: Compilation failure: 
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/repository/RoleRepository.java:[9,55] cannot find symbol
+[ERROR]   symbol: class Role
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/repository/RoleRepository.java:[11,18] cannot find symbol
+[ERROR]   symbol:   class Role
+[ERROR]   location: interface org.springframework.samples.shop.catalog.repository.RoleRepository
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/AuthorController.java:[17,23] cannot find symbol
+[ERROR]   symbol:   class AuthorRepository
+[ERROR]   location: class org.springframework.samples.shop.catalog.AuthorController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/AuthorController.java:[19,33] cannot find symbol
+[ERROR]   symbol:   class AuthorRepository
+[ERROR]   location: class org.springframework.samples.shop.catalog.AuthorController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/AuthorController.java:[44,34] cannot find symbol
+[ERROR]   symbol:   class Author
+[ERROR]   location: class org.springframework.samples.shop.catalog.AuthorController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/BooksController.java:[15,23] cannot find symbol
+[ERROR]   symbol:   class BookRepository
+[ERROR]   location: class org.springframework.samples.shop.catalog.BooksController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/BooksController.java:[17,32] cannot find symbol
+[ERROR]   symbol:   class BookRepository
+[ERROR]   location: class org.springframework.samples.shop.catalog.BooksController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/CheckoutController.java:[17,23] cannot find symbol
+[ERROR]   symbol:   class BookService
+[ERROR]   location: class org.springframework.samples.shop.catalog.CheckoutController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/CheckoutController.java:[19,23] cannot find symbol
+[ERROR]   symbol:   class OrderService
+[ERROR]   location: class org.springframework.samples.shop.catalog.CheckoutController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/CheckoutController.java:[21,35] cannot find symbol
+[ERROR]   symbol:   class BookService
+[ERROR]   location: class org.springframework.samples.shop.catalog.CheckoutController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/CheckoutController.java:[21,60] cannot find symbol
+[ERROR]   symbol:   class OrderService
+[ERROR]   location: class org.springframework.samples.shop.catalog.CheckoutController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/CheckoutController.java:[27,16] cannot find symbol
+[ERROR]   symbol:   class Cart
+[ERROR]   location: class org.springframework.samples.shop.catalog.CheckoutController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/CheckoutController.java:[32,60] cannot find symbol
+[ERROR]   symbol:   class Cart
+[ERROR]   location: class org.springframework.samples.shop.catalog.CheckoutController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/CheckoutController.java:[48,62] cannot find symbol
+[ERROR]   symbol:   class Cart
+[ERROR]   location: class org.springframework.samples.shop.catalog.CheckoutController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/OrdersController.java:[16,23] cannot find symbol
+[ERROR]   symbol:   class OrderRepository
+[ERROR]   location: class org.springframework.samples.shop.catalog.OrdersController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/OrdersController.java:[18,23] cannot find symbol
+[ERROR]   symbol:   class BookRepository
+[ERROR]   location: class org.springframework.samples.shop.catalog.OrdersController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/OrdersController.java:[20,33] cannot find symbol
+[ERROR]   symbol:   class OrderRepository
+[ERROR]   location: class org.springframework.samples.shop.catalog.OrdersController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/OrdersController.java:[20,66] cannot find symbol
+[ERROR]   symbol:   class BookRepository
+[ERROR]   location: class org.springframework.samples.shop.catalog.OrdersController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/OrdersController.java:[49,33] cannot find symbol
+[ERROR]   symbol:   class Order
+[ERROR]   location: class org.springframework.samples.shop.catalog.OrdersController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/SearchBooksController.java:[13,23] cannot find symbol
+[ERROR]   symbol:   class BookRepository
+[ERROR]   location: class org.springframework.samples.shop.catalog.SearchBooksController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/SearchBooksController.java:[15,38] cannot find symbol
+[ERROR]   symbol:   class BookRepository
+[ERROR]   location: class org.springframework.samples.shop.catalog.SearchBooksController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/UserService.java:[10,23] cannot find symbol
+[ERROR]   symbol:   class UserRepository
+[ERROR]   location: class org.springframework.samples.shop.catalog.UserService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/UserService.java:[12,23] cannot find symbol
+[ERROR]   symbol:   class RoleRepository
+[ERROR]   location: class org.springframework.samples.shop.catalog.UserService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/UserService.java:[16,28] cannot find symbol
+[ERROR]   symbol:   class UserRepository
+[ERROR]   location: class org.springframework.samples.shop.catalog.UserService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/UserService.java:[16,59] cannot find symbol
+[ERROR]   symbol:   class RoleRepository
+[ERROR]   location: class org.springframework.samples.shop.catalog.UserService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/UserService.java:[23,16] cannot find symbol
+[ERROR]   symbol:   class User
+[ERROR]   location: class org.springframework.samples.shop.catalog.UserService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/service/BookService.java:[12,23] cannot find symbol
+[ERROR]   symbol:   class BookRepository
+[ERROR]   location: class org.springframework.samples.shop.catalog.service.BookService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/service/BookService.java:[14,23] cannot find symbol
+[ERROR]   symbol:   class AuthorRepository
+[ERROR]   location: class org.springframework.samples.shop.catalog.service.BookService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/service/BookService.java:[17,28] cannot find symbol
+[ERROR]   symbol:   class BookRepository
+[ERROR]   location: class org.springframework.samples.shop.catalog.service.BookService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/service/BookService.java:[17,59] cannot find symbol
+[ERROR]   symbol:   class AuthorRepository
+[ERROR]   location: class org.springframework.samples.shop.catalog.service.BookService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/service/BookService.java:[23,21] cannot find symbol
+[ERROR]   symbol:   class Book
+[ERROR]   location: class org.springframework.samples.shop.catalog.service.BookService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/service/BookService.java:[28,25] cannot find symbol
+[ERROR]   symbol:   class Book
+[ERROR]   location: class org.springframework.samples.shop.catalog.service.BookService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/service/BookService.java:[33,26] cannot find symbol
+[ERROR]   symbol:   class Book
+[ERROR]   location: class org.springframework.samples.shop.catalog.service.BookService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/service/BookService.java:[33,16] cannot find symbol
+[ERROR]   symbol:   class Book
+[ERROR]   location: class org.springframework.samples.shop.catalog.service.BookService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/service/BookService.java:[49,21] cannot find symbol
+[ERROR]   symbol:   class Book
+[ERROR]   location: class org.springframework.samples.shop.catalog.service.BookService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/repository/OrderRepository.java:[9,56] cannot find symbol
+[ERROR]   symbol: class Order
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/repository/OrderRepository.java:[11,14] cannot find symbol
+[ERROR]   symbol:   class Order
+[ERROR]   location: interface org.springframework.samples.shop.catalog.repository.OrderRepository
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/repository/OrderRepository.java:[13,14] cannot find symbol
+[ERROR]   symbol:   class Order
+[ERROR]   location: interface org.springframework.samples.shop.catalog.repository.OrderRepository
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/service/AuthorService.java:[12,23] cannot find symbol
+[ERROR]   symbol:   class AuthorRepository
+[ERROR]   location: class org.springframework.samples.shop.catalog.service.AuthorService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/service/AuthorService.java:[14,30] cannot find symbol
+[ERROR]   symbol:   class AuthorRepository
+[ERROR]   location: class org.springframework.samples.shop.catalog.service.AuthorService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/service/AuthorService.java:[19,21] cannot find symbol
+[ERROR]   symbol:   class Author
+[ERROR]   location: class org.springframework.samples.shop.catalog.service.AuthorService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/service/AuthorService.java:[24,25] cannot find symbol
+[ERROR]   symbol:   class Author
+[ERROR]   location: class org.springframework.samples.shop.catalog.service.AuthorService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/service/AuthorService.java:[29,28] cannot find symbol
+[ERROR]   symbol:   class Author
+[ERROR]   location: class org.springframework.samples.shop.catalog.service.AuthorService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/service/AuthorService.java:[29,16] cannot find symbol
+[ERROR]   symbol:   class Author
+[ERROR]   location: class org.springframework.samples.shop.catalog.service.AuthorService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/service/AuthorService.java:[39,21] cannot find symbol
+[ERROR]   symbol:   class Author
+[ERROR]   location: class org.springframework.samples.shop.catalog.service.AuthorService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/AuthController.java:[43,54] incompatible types: java.util.Optional<Role> cannot be converted to org.springframework.samples.shop.catalog.model.Role
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/AuthorController.java:[31,17] cannot find symbol
+[ERROR]   symbol:   class Author
+[ERROR]   location: class org.springframework.samples.shop.catalog.AuthorController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/AuthorController.java:[39,50] cannot find symbol
+[ERROR]   symbol:   class Author
+[ERROR]   location: class org.springframework.samples.shop.catalog.AuthorController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/AuthorController.java:[51,17] cannot find symbol
+[ERROR]   symbol:   class Author
+[ERROR]   location: class org.springframework.samples.shop.catalog.AuthorController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/BooksController.java:[29,17] cannot find symbol
+[ERROR]   symbol:   class Book
+[ERROR]   location: class org.springframework.samples.shop.catalog.BooksController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/CheckoutController.java:[28,28] cannot find symbol
+[ERROR]   symbol:   class Cart
+[ERROR]   location: class org.springframework.samples.shop.catalog.CheckoutController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/CheckoutController.java:[34,21] cannot find symbol
+[ERROR]   symbol:   class Book
+[ERROR]   location: class org.springframework.samples.shop.catalog.CheckoutController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/CheckoutController.java:[40,50] incompatible types: cannot infer type-variable(s) T,K,U,M,K,V
+[ERROR]     (argument mismatch; invalid method reference
+[ERROR]       method getKey in interface java.util.Map.Entry<K,V> cannot be applied to given types
+[ERROR]         required: no arguments
+[ERROR]         found:    java.lang.Object
+[ERROR]         reason: actual and formal argument lists differ in length)
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/OrdersController.java:[33,49] cannot find symbol
+[ERROR]   symbol:   class Order
+[ERROR]   location: class org.springframework.samples.shop.catalog.OrdersController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/OrdersController.java:[40,17] cannot find symbol
+[ERROR]   symbol:   class Order
+[ERROR]   location: class org.springframework.samples.shop.catalog.OrdersController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/OrdersController.java:[62,17] cannot find symbol
+[ERROR]   symbol:   class Order
+[ERROR]   location: class org.springframework.samples.shop.catalog.OrdersController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/SearchBooksController.java:[26,22] cannot find symbol
+[ERROR]   symbol:   class Book
+[ERROR]   location: class org.springframework.samples.shop.catalog.SearchBooksController
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/UserService.java:[27,17] cannot find symbol
+[ERROR]   symbol:   class User
+[ERROR]   location: class org.springframework.samples.shop.catalog.UserService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/UserService.java:[27,33] cannot find symbol
+[ERROR]   symbol:   class User
+[ERROR]   location: class org.springframework.samples.shop.catalog.UserService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/UserService.java:[32,17] cannot find symbol
+[ERROR]   symbol:   class Role
+[ERROR]   location: class org.springframework.samples.shop.catalog.UserService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/UserService.java:[41,17] cannot find symbol
+[ERROR]   symbol:   class User
+[ERROR]   location: class org.springframework.samples.shop.catalog.UserService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/UserService.java:[43,17] cannot find symbol
+[ERROR]   symbol:   class Role
+[ERROR]   location: class org.springframework.samples.shop.catalog.UserService
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/model/Cart.java:[33,33] incompatible types: cannot infer type-variable(s) capture#1 of ?,T,K,U,M,K,V
+[ERROR]     (argument mismatch; invalid method reference
+[ERROR]       method getKey in interface java.util.Map.Entry<K,V> cannot be applied to given types
+[ERROR]         required: no arguments
+[ERROR]         found:    java.lang.Object
+[ERROR]         reason: actual and formal argument lists differ in length)
+[ERROR] /C:/Users/User/Documents/GitHub/spring-shop/src/main/java/org/springframework/samples/shop/catalog/service/BookService.java:[37,25] cannot find symbol
+[ERROR]   symbol:   class Author
+[ERROR]   location: class org.springframework.samples.shop.catalog.service.BookService
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

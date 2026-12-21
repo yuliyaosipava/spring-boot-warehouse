@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+
+<html xmlns:th="https://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{fragments/layout :: layout(~{::body}, 'orders')}">
+
+<body>
+
+<h2 class="mb-4">Все заказы</h2>
+
+
+<!-- =====================================================
+     ПАНЕЛЬ УПРАВЛЕНИЯ
+     ===================================================== -->
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+
+    <div>
+        <a th:href="@{/orders}"
+           class="btn btn-outline-secondary btn-sm">
+
+            Все заказы
+
+        </a>
+    </div>
+
+
+    <!-- В дальнейшем сюда можно добавить
+         удаление старых заказов -->
+
+    <div>
+        <button type="button"
+                class="btn btn-outline-danger btn-sm"
+                disabled
+                title="Будет доступно после добавления функции удаления старых заказов">
+
+            Удалить завершённые/отменённые
+
+        </button>
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     ЕСЛИ ЗАКАЗОВ НЕТ
+     ===================================================== -->
+
+<div th:if="${orders == null or orders.isEmpty()}"
+     class="alert alert-info">
+
+    Заказов пока нет.
+
+</div>
+
+
+<!-- =====================================================
+     СПИСОК ЗАКАЗОВ
+     ===================================================== -->
+
+<table th:if="${orders != null and !orders.isEmpty()}"
+       class="table table-striped table-bordered align-middle">
+
+    <thead>
+
+    <tr>
+
+        <th>ID</th>
+
+        <th>Клиент</th>
+
+        <th>Способ получения</th>
+
+        <th>Способ оплаты</th>
+
+        <th>Дата</th>
+
+        <th>Статус</th>
+
+        <th>Действия</th>
+
+    </tr>
+
+    </thead>
+
+
+    <tbody>
+
+    <tr th:each="order : ${orders}">
+
+        <!-- =================================================
+             ID
+             ================================================= -->
+
+        <td th:text="${order.id}">
+            42
+        </td>
+
+
+        <!-- =================================================
+             КЛИЕНТ
+             ================================================= -->
+
+        <td th:text="${order.customerName}">
+            user3
+        </td>
+
+
+        <!-- =================================================
+             СПОСОБ ПОЛУЧЕНИЯ
+             ================================================= -->
+
+        <td>
+
+            <span th:if="${order.orderType == 'DELIVERY'}">
+
+                🚚 Доставка курьером
+
+            </span>
+
+
+            <span th:if="${order.orderType == 'PICKUP'}">
+
+                📦 Пункт самовывоза
+
+            </span>
+
+
+            <!-- Старые заказы -->
+
+            <span th:if="${order.orderType == 'cart'}">
+
+                Корзина
+
+            </span>
+
+
+            <span th:if="${order.orderType != 'DELIVERY'
+                          and order.orderType != 'PICKUP'
+                          and order.orderType != 'cart'}"
+                  th:text="${order.orderType}">
+
+                Заказ
+
+            </span>
+
+        </td>
+
+
+        <!-- =================================================
+             СПОСОБ ОПЛАТЫ
+             ================================================= -->
+
+        <td>
+
+            <span th:if="${order.paymentMethod == 'CARD'}">
+
+                💳 Онлайн
+
+            </span>
+
+
+            <span th:if="${order.paymentMethod == 'PAY_ON_RECEIPT'}">
+
+                💵 При получении
+
+            </span>
+
+
+            <span th:if="${order.paymentMethod == null
+                          or order.paymentMethod.isBlank()}"
+                  class="text-muted">
+
+                Не указан
+
+            </span>
+
+        </td>
+
+
+        <!-- =================================================
+             ДАТА
+             ================================================= -->
+
+        <td>
+
+            <span th:if="${order.orderDate != null}"
+                  th:text="${#temporals.format(order.orderDate, 'dd.MM.yyyy HH:mm')}">
+
+                28.08.2026 14:20
+
+            </span>
+
+            <span th:if="${order.orderDate == null}">
+                —
+            </span>
+
+        </td>
+
+
+        <!-- =================================================
+             СТАТУС
+             ================================================= -->
+
+        <td>
+
+            <!-- NEW -->
+
+            <span th:if="${order.status == 'NEW'}"
+                  class="badge bg-warning text-dark">
+
+                Новый
+
+            </span>
+
+
+            <!-- PAID -->
+
+            <span th:if="${order.status == 'PAID'}"
+                  class="badge bg-success">
+
+                Оплачен
+
+            </span>
+
+
+            <!-- PROCESSING -->
+
+            <span th:if="${order.status == 'PROCESSING'}"
+                  class="badge bg-primary">
+
+                В обработке
+
+            </span>
+
+
+            <!-- SHIPPED -->
+
+            <span th:if="${order.status == 'SHIPPED'}"
+                  class="badge bg-info text-dark">
+
+                В доставке
+
+            </span>
+
+
+            <!-- COMPLETED -->
+
+            <span th:if="${order.status == 'COMPLETED'}"
+                  class="badge bg-success">
+
+                Выполнен
+
+            </span>
+
+
+            <!-- CANCELLED -->
+
+            <span th:if="${order.status == 'CANCELLED'}"
+                  class="badge bg-danger">
+
+                Отменён
+
+            </span>
+
+
+            <!-- ДРУГОЙ СТАТУС -->
+
+            <span th:if="${order.status != 'NEW'
+                          and order.status != 'PAID'
+                          and order.status != 'PROCESSING'
+                          and order.status != 'SHIPPED'
+                          and order.status != 'COMPLETED'
+                          and order.status != 'CANCELLED'}"
+                  class="badge bg-secondary"
+                  th:text="${order.status}">
+
+                STATUS
+
+            </span>
+
+        </td>
+
+
+        <!-- =================================================
+             ДЕЙСТВИЯ
+             ================================================= -->
+
+        <td>
+
+            <div class="d-flex flex-wrap gap-1">
+
+
+                <!-- ОТКРЫТЬ -->
+
+                <a class="btn btn-primary btn-sm"
+                   th:href="@{/orders/{id}(id=${order.id})}">
+
+                    Открыть
+
+                </a>
+
+
+                <!-- РЕДАКТИРОВАТЬ -->
+
+                <a class="btn btn-warning btn-sm"
+                   th:href="@{/orders/edit/{id}(id=${order.id})}">
+
+                    Редактировать
+
+                </a>
+
+
+                <!-- УДАЛИТЬ -->
+
+                <a class="btn btn-danger btn-sm"
+                   th:if="${order.status == 'COMPLETED'
+                           or order.status == 'CANCELLED'}"
+                   th:href="@{/orders/delete/{id}(id=${order.id})}"
+                   onclick="return confirm('Удалить заказ №' + [[${order.id}]] + '?');">
+
+                    Удалить
+
+                </a>
+
+            </div>
+
+        </td>
+
+    </tr>
+
+    </tbody>
+
+</table>
+
+
+<!-- =====================================================
+     ПОДСКАЗКА
+     ===================================================== -->
+
+<div class="alert alert-light border mt-3">
+
+    <strong>Примечание:</strong>
+    удалить можно только завершённые или отменённые заказы.
+    Активные заказы сначала следует завершить или отменить.
+
+</div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout (~{::body}, 'orders')}">
+
+<body>
+
+<h2 th:text="${order.id == null ? 'New Order' : 'Edit Order'}"></h2>
+
+<form th:action="@{/orders/save}" th:object="${order}" method="post">
+
+    <input type="hidden" th:field="*{id}"/>
+
+    <div class="mb-3">
+        <label class="form-label">Customer Name</label>
+        <input class="form-control" th:field="*{customerName}" required/>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Book</label>
+        <select class="form-select" th:field="*{book}">
+            <option th:each="b : ${books}"
+                    th:value="${b}"
+                    th:text="${b.title}">
+            </option>
+        </select>
+    </div>
+
+    <!-- עגמי פנאדלוםע -->
+    <div class="mb-3">
+        <label class="form-label">Order Type</label>
+        <select class="form-select" th:field="*{orderType}">
+            <option value="EBOOK">Electronic</option>
+            <option value="PRINTED">Printed</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Quantity</label>
+        <input class="form-control" type="number" min="1" th:field="*{quantity}" required/>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Order Date</label>
+        <input class="form-control" type="date" th:field="*{orderDate}" required/>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Status</label>
+        <select class="form-select" th:field="*{status}">
+            <option value="NEW">New</option>
+            <option value="PROCESSING">Processing</option>
+            <option value="READY">Ready</option>
+            <option value="COMPLETED">Completed</option>
+        </select>
+    </div>
+
+    <button class="btn btn-success" type="submit">Save</button>
+    <a class="btn btn-secondary" th:href="@{/orders}">Cancel</a>
+
+</form>
+
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{fragments/layout :: layout(~{::body}, 'brands')}">
+
+<body>
+
+    <section class="brand-page">
+
+
+        <!-- =====================================================
+             ЗАГОЛОВОК БРЕНДА
+             ===================================================== -->
+
+        <div class="mb-4">
+
+            <a th:href="@{/brands}"
+               class="text-decoration-none">
+
+                ← Все бренды
+
+            </a>
+
+
+            <h1 class="mt-3"
+                th:text="${brand.name}">
+
+                Apple
+
+            </h1>
+
+
+            <p class="text-muted"
+               th:if="${brand.description != null
+                       and !brand.description.isBlank()}"
+               th:text="${brand.description}">
+
+                Описание бренда
+
+            </p>
+
+        </div>
+
+
+        <!-- =====================================================
+             ТОВАРЫ БРЕНДА
+             ===================================================== -->
+
+        <section>
+
+            <div class="d-flex justify-content-between
+                        align-items-center mb-4">
+
+                <h2>
+                    Товары бренда
+                </h2>
+
+                <span class="text-muted"
+                      th:text="${products.size() + ' товаров'}">
+
+                    3 товара
+
+                </span>
+
+            </div>
+
+
+            <!-- =================================================
+                 ЕСЛИ ТОВАРЫ ЕСТЬ
+                 ================================================= -->
+
+            <div class="row g-4"
+                 th:if="${products != null and !products.isEmpty()}">
+
+
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3"
+                     th:each="product : ${products}">
+
+
+                    <div class="card product-card h-100">
+
+
+                        <!-- КАРТИНКА -->
+
+                        <div class="product-image-wrapper">
+
+                            <a th:href="@{/products/{id}(id=${product.id})}">
+
+                                <img th:if="${product.imageUrl != null
+                                             and !product.imageUrl.isBlank()}"
+                                     th:src="${product.imageUrl}"
+                                     th:alt="${product.name}"
+                                     class="product-image">
+
+                            </a>
+
+                            <div th:if="${product.imageUrl == null
+                                         or product.imageUrl.isBlank()}"
+                                 class="text-muted text-center p-4">
+
+                                Нет изображения
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- ИНФОРМАЦИЯ -->
+
+                        <div class="card-body d-flex flex-column">
+
+                            <h5 class="card-title">
+
+                                <a th:href="@{/products/{id}(id=${product.id})}"
+                                   th:text="${product.name}"
+                                   class="product-title-link">
+
+                                    iPhone 15
+
+                                </a>
+
+                            </h5>
+
+
+                            <p class="text-muted small"
+                               th:if="${product.description != null
+                                       and !product.description.isBlank()}"
+                               th:text="${product.description}">
+
+                                Описание товара
+
+                            </p>
+
+
+                            <div class="mt-auto">
+
+
+                                <!-- ЦЕНА -->
+
+                                <div class="product-price mb-3">
+
+                                    <strong th:text="${product.price + ' руб.'}">
+
+                                        1899.94 руб.
+
+                                    </strong>
+
+                                </div>
+
+
+                                <!-- ПОДРОБНЕЕ -->
+
+                                <a th:href="@{/products/{id}(id=${product.id})}"
+                                   class="btn btn-primary w-100">
+
+                                    Подробнее
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 ЕСЛИ ТОВАРОВ НЕТ
+                 ================================================= -->
+
+            <div th:if="${products == null or products.isEmpty()}"
+                 class="alert alert-info">
+
+                У этого бренда пока нет товаров.
+
+            </div>
+
+        </section>
+
+
+        <!-- НАЗАД -->
+
+        <div class="mt-4">
+
+            <a th:href="@{/brands}"
+               class="btn btn-secondary">
+
+                ← Назад к брендам
+
+            </a>
+
+        </div>
+
+    </section>
+
+</body>
+
+</html>

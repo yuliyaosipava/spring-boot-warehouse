@@ -1,0 +1,26 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="190" height="58" viewBox="0 0 190 58">
+    <rect width="190" height="58" rx="7" fill="#ffffff"/>
+
+    <!-- Иконка склада -->
+    <g transform="translate(9,8)" fill="none"
+       stroke="#1769c2" stroke-width="2"
+       stroke-linejoin="round">
+        <path d="M2 17 L20 7 L38 17 V39 H2 Z"/>
+        <path d="M2 17 H38"/>
+        <path d="M15 39 V25 H25 V39"/>
+        <path d="M8 21 H12 M28 21 H32"/>
+    </g>
+
+    <!-- Название -->
+    <text x="54" y="25"
+          font-family="Arial, sans-serif"
+          font-size="12" font-weight="bold"
+          fill="#173b70">WAREHOUSE</text>
+
+    <text x="54" y="39"
+          font-family="Arial, sans-serif"
+          font-size="8.5" font-weight="600"
+          fill="#1769c2">MANAGEMENT SYSTEM</text>
+</svg>

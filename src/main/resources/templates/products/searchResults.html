@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::body}, 'search')}">
+
+<body>
+
+    <h2>Результаты поиска</h2>
+
+    <p>
+        Поиск по запросу:
+        <strong th:text="${query}">query</strong>
+    </p>
+
+    <div class="row">
+
+        <div class="col-md-4 mb-4" th:each="product : ${products}">
+
+            <div class="card h-100">
+
+                <div th:if="${product.imageUrl != null}">
+                    <img th:src="${product.imageUrl}" class="card-img-top" alt="Product image"
+                        style="height: 220px; object-fit: contain;">
+                </div>
+
+                <div class="card-body">
+
+                    <h5 class="card-title" th:text="${product.name}">
+                        Товар
+                    </h5>
+
+                    <p class="card-text" th:text="${product.description}">
+                        Описание
+                    </p>
+
+                    <p>
+                        <strong>Цена:</strong>
+                        <span th:text="${product.price}">
+                            0.00
+                        </span>
+                    </p>
+
+                    <a th:href="@{/products/{id}(id=${product.id})}" class="btn btn-primary">
+                        Подробнее
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div th:if="${#lists.isEmpty(products)}" class="alert alert-info">
+        По вашему запросу товары не найдены.
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+
+<html xmlns:th="https://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{fragments/layout :: layout(~{::body}, 'orders')}">
+
+<body>
+
+<h2>Оформление заказа</h2>
+
+
+<div class="card p-4">
+
+    <!-- =====================================================
+         ИНФОРМАЦИЯ О ТОВАРЕ
+         ===================================================== -->
+
+    <h4 class="mb-3">
+        Товар
+    </h4>
+
+    <div class="row">
+
+        <!-- КАРТИНКА -->
+
+        <div class="col-md-4 text-center">
+
+            <a th:href="@{/products/{id}(id=${product.id})}">
+
+                <img th:if="${product.imageUrl != null
+                             and !product.imageUrl.isBlank()}"
+                     th:src="${product.imageUrl}"
+                     th:alt="${product.name}"
+                     class="img-fluid"
+                     style="max-height: 250px; object-fit: contain;">
+
+            </a>
+
+            <div th:if="${product.imageUrl == null
+                         or product.imageUrl.isBlank()}"
+                 class="text-muted p-4">
+
+                Нет изображения
+
+            </div>
+
+        </div>
+
+
+        <!-- ДАННЫЕ ТОВАРА -->
+
+        <div class="col-md-8">
+
+            <h3 th:text="${product.name}">
+                Название товара
+            </h3>
+
+            <p th:if="${product.description != null
+                       and !product.description.isBlank()}"
+               th:text="${product.description}"
+               class="text-muted">
+
+                Описание товара
+
+            </p>
+
+            <p>
+                <strong>Цена:</strong>
+
+                <span th:text="${product.price + ' руб.'}">
+                    799.99 руб.
+                </span>
+            </p>
+
+            <p>
+                <strong>В наличии:</strong>
+
+                <span th:if="${product.stockQuantity > 0}"
+                      class="text-success"
+                      th:text="${product.stockQuantity + ' шт.'}">
+                    10 шт.
+                </span>
+
+                <span th:if="${product.stockQuantity == 0}"
+                      class="text-danger">
+                    Нет в наличии
+                </span>
+            </p>
+
+            <p th:if="${product.brand != null}">
+                <strong>Бренд:</strong>
+
+                <span th:text="${product.brand.name}">
+                    Samsung
+                </span>
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <hr class="my-4">
+
+
+    <!-- =====================================================
+         ДАННЫЕ ПОКУПАТЕЛЯ
+         ===================================================== -->
+
+    <h4 class="mb-3">
+        Данные покупателя
+    </h4>
+
+
+    <form th:action="@{/order/submit}"
+          method="post">
+
+
+        <!-- ID ТОВАРА -->
+
+        <input type="hidden"
+               name="productId"
+               th:value="${product.id}">
+
+
+        <!-- =================================================
+             ИМЯ
+             ================================================= -->
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Ваше имя
+            </label>
+
+            <input class="form-control"
+                   type="text"
+                   name="customerName"
+                   th:value="${user.username}"
+                   required>
+
+        </div>
+
+
+        <!-- =================================================
+             EMAIL
+             ================================================= -->
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Email
+            </label>
+
+            <input class="form-control"
+                   type="email"
+                   name="email"
+                   th:value="${user.email}"
+                   required>
+
+        </div>
+
+
+        <!-- =================================================
+             ТЕЛЕФОН
+             ================================================= -->
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Телефон
+            </label>
+
+            <input class="form-control"
+                   type="tel"
+                   th:value="${user.phone}"
+                   readonly>
+
+        </div>
+
+
+        <!-- =================================================
+             СПОСОБ ПОЛУЧЕНИЯ
+             ================================================= -->
+
+        <div class="mb-4">
+
+            <label class="form-label">
+                <strong>Способ получения заказа</strong>
+            </label>
+
+
+            <div class="form-check">
+
+                <input class="form-check-input"
+                       type="radio"
+                       id="delivery"
+                       name="orderType"
+                       value="DELIVERY"
+                       checked>
+
+                <label class="form-check-label"
+                       for="delivery">
+
+                    🚚 Доставка курьером
+
+                </label>
+
+            </div>
+
+
+            <div class="form-check">
+
+                <input class="form-check-input"
+                       type="radio"
+                       id="pickup"
+                       name="orderType"
+                       value="PICKUP">
+
+                <label class="form-check-label"
+                       for="pickup">
+
+                    📦 Доставка в пункт самовывоза
+
+                </label>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             АДРЕС ДОСТАВКИ
+             ================================================= -->
+
+        <div class="mb-4"
+             id="deliveryAddressBlock">
+
+            <label class="form-label">
+                Адрес доставки
+            </label>
+
+            <input class="form-control"
+                   type="text"
+                   name="address"
+                   th:value="${user.address}"
+                   placeholder="Город, улица, дом, квартира">
+
+            <small class="text-muted">
+                Укажите адрес, куда курьер должен доставить заказ.
+            </small>
+
+        </div>
+
+
+        <!-- =================================================
+             СПОСОБ ОПЛАТЫ
+             ================================================= -->
+
+        <div class="mb-4">
+
+            <label class="form-label">
+                <strong>Способ оплаты</strong>
+            </label>
+
+
+            <div class="form-check">
+
+                <input class="form-check-input"
+                       type="radio"
+                       id="card"
+                       name="paymentMethod"
+                       value="CARD"
+                       checked>
+
+                <label class="form-check-label"
+                       for="card">
+
+                    💳 Оплата онлайн
+
+                </label>
+
+            </div>
+
+
+            <div class="form-check">
+
+                <input class="form-check-input"
+                       type="radio"
+                       id="receipt"
+                       name="paymentMethod"
+                       value="PAY_ON_RECEIPT">
+
+                <label class="form-check-label"
+                       for="receipt">
+
+                    💵 Оплата при получении
+
+                </label>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             ИТОГО
+             ================================================= -->
+
+        <div class="border rounded p-3 mb-4">
+
+            <div class="d-flex justify-content-between">
+
+                <strong>
+                    К оплате:
+                </strong>
+
+                <strong class="fs-5"
+                        th:text="${product.price + ' руб.'}">
+
+                    799.99 руб.
+
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             ПОДТВЕРЖДЕНИЕ
+             ================================================= -->
+
+        <div class="mt-4">
+
+            <button class="btn btn-success"
+                    type="submit"
+                    th:if="${product.stockQuantity > 0}">
+
+                Подтвердить заказ
+
+            </button>
+
+
+            <button class="btn btn-secondary"
+                    type="button"
+                    disabled
+                    th:if="${product.stockQuantity == 0}">
+
+                Товар отсутствует
+
+            </button>
+
+
+            <a class="btn btn-secondary ms-2"
+               th:href="@{/products}">
+
+                Отмена
+
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+<!-- =====================================================
+     НЕМНОГО JAVASCRIPT ДЛЯ АДРЕСА
+     ===================================================== -->
+
+<script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const deliveryRadio =
+            document.getElementById("delivery");
+
+        const pickupRadio =
+            document.getElementById("pickup");
+
+        const addressBlock =
+            document.getElementById("deliveryAddressBlock");
+
+        const addressInput =
+            addressBlock.querySelector("input[name='address']");
+
+
+        function updateAddress() {
+
+            if (deliveryRadio.checked) {
+
+                addressBlock.style.display = "block";
+
+                addressInput.required = true;
+
+            } else {
+
+                addressBlock.style.display = "none";
+
+                addressInput.required = false;
+
+                addressInput.value = "";
+
+            }
+
+        }
+
+
+        deliveryRadio.addEventListener(
+            "change",
+            updateAddress
+        );
+
+        pickupRadio.addEventListener(
+            "change",
+            updateAddress
+        );
+
+
+        updateAddress();
+
+    });
+
+</script>
+
+</body>
+
+</html>

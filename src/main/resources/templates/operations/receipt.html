@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{fragments/layout :: layout(~{::body}, 'operations')}">
+
+<body>
+
+    <h2 class="mb-4">Поступление товаров на склад</h2>
+
+    <div th:if="${successMessage}"
+         class="alert alert-success"
+         th:text="${successMessage}">
+    </div>
+
+    <div th:if="${errorMessage}"
+         class="alert alert-danger"
+         th:text="${errorMessage}">
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+
+            <form th:action="@{/operations/receipt}" method="post">
+
+                <div class="mb-3">
+                    <label class="form-label">Товар</label>
+
+                    <select name="productId"
+                            class="form-select"
+                            required>
+
+                        <option value="">Выберите товар</option>
+
+                        <option th:each="product : ${products}"
+                                th:value="${product.id}"
+                                th:text="${product.article + ' — ' + product.name}">
+                        </option>
+
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">
+                        Количество поступившего товара
+                    </label>
+
+                    <input type="number"
+                           name="quantity"
+                           class="form-control"
+                           min="1"
+                           required
+                           placeholder="Введите количество">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Примечание</label>
+
+                    <textarea name="note"
+                              class="form-control"
+                              rows="3"
+                              placeholder="Например: Поставка от поставщика">
+                    </textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-box-arrow-in-down"></i>
+                    Оформить поступление
+                </button>
+
+                <a th:href="@{/products}"
+                   class="btn btn-outline-secondary">
+                    Вернуться к товарам
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</body>
+</html>

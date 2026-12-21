@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::body}, 'search')}">
+
+<body>
+
+    <h2>Поиск товаров</h2>
+
+    <form th:action="@{/products/search/results}" method="get">
+
+        <div class="mb-3">
+            <label for="query" class="form-label">
+                Название товара
+            </label>
+
+            <input type="text" id="query" name="query" class="form-control" placeholder="Введите название товара"
+                required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Найти
+        </button>
+
+    </form>
+
+</body>
+
+</html>

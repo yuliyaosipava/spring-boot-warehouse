@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+
+<html xmlns:th="https://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{fragments/layout :: layout(~{::body}, 'orders')}">
+
+<head>
+    <meta charset="UTF-8">
+</head>
+
+<body>
+
+<h2>Детали заказа</h2>
+
+
+<!-- =====================================================
+     ИНФОРМАЦИЯ О ЗАКАЗЕ
+     ===================================================== -->
+
+<div class="card p-3 mb-4">
+
+    <!-- ID -->
+
+    <p>
+        <strong>ID заказа:</strong>
+
+        <span th:text="${order.id}">
+            39
+        </span>
+    </p>
+
+
+    <!-- КЛИЕНТ -->
+
+    <p>
+        <strong>Клиент:</strong>
+
+        <span th:text="${order.customerName}">
+            user3
+        </span>
+    </p>
+
+
+    <!-- EMAIL -->
+
+    <p>
+        <strong>Email:</strong>
+
+        <span th:if="${order.email != null and !order.email.isBlank()}"
+              th:text="${order.email}">
+            user3@smartmarket.by
+        </span>
+
+        <span th:if="${order.email == null or order.email.isBlank()}"
+              class="text-muted">
+            Не указан
+        </span>
+    </p>
+
+
+    <!-- ТЕЛЕФОН -->
+
+    <p>
+        <strong>Телефон:</strong>
+
+        <span th:if="${order.phone != null and !order.phone.isBlank()}"
+              th:text="${order.phone}">
+            +375 29 123-45-67
+        </span>
+
+        <span th:if="${order.phone == null or order.phone.isBlank()}"
+              class="text-muted">
+            Не указан
+        </span>
+    </p>
+
+
+    <!-- АДРЕС -->
+
+    <p>
+        <strong>Адрес:</strong>
+
+        <span th:if="${order.address != null and !order.address.isBlank()}"
+              th:text="${order.address}">
+            г. Минск, ул. Ленина, 10
+        </span>
+
+        <span th:if="${order.address == null or order.address.isBlank()}"
+              class="text-muted">
+            Не указан
+        </span>
+    </p>
+
+
+    <!-- =================================================
+         СПОСОБ ПОЛУЧЕНИЯ
+         ================================================= -->
+
+    <p>
+
+        <strong>
+            Способ получения:
+        </strong>
+
+        <span th:if="${order.orderType == 'DELIVERY'}">
+            🚚 Доставка курьером
+        </span>
+
+        <span th:if="${order.orderType == 'PICKUP'}">
+            📦 Пункт самовывоза
+        </span>
+
+        <!-- Старые заказы -->
+
+        <span th:if="${order.orderType == 'cart'}">
+            Корзина
+        </span>
+
+        <span th:if="${order.orderType != 'DELIVERY'
+                      and order.orderType != 'PICKUP'
+                      and order.orderType != 'cart'}"
+              th:text="${order.orderType}">
+            Заказ
+        </span>
+
+    </p>
+
+
+    <!-- =================================================
+         СПОСОБ ОПЛАТЫ
+         ================================================= -->
+
+    <p>
+
+        <strong>
+            Способ оплаты:
+        </strong>
+
+        <span th:if="${order.paymentMethod == 'CARD'}">
+            💳 Оплата онлайн
+        </span>
+
+        <span th:if="${order.paymentMethod == 'PAY_ON_RECEIPT'}">
+            💵 Оплата при получении
+        </span>
+
+        <span th:if="${order.paymentMethod == null
+                      or order.paymentMethod.isBlank()}">
+
+            <span class="text-muted">
+                Не указан
+            </span>
+
+        </span>
+
+    </p>
+
+
+    <!-- =================================================
+         ДАТА
+         ================================================= -->
+
+    <p>
+
+        <strong>
+            Дата:
+        </strong>
+
+        <span th:if="${order.orderDate != null}"
+              th:text="${#temporals.format(order.orderDate, 'dd.MM.yyyy HH:mm')}">
+
+            27.08.2026 14:44
+
+        </span>
+
+        <span th:if="${order.orderDate == null}">
+            —
+        </span>
+
+    </p>
+
+
+    <!-- =================================================
+         СТАТУС
+         ================================================= -->
+
+    <p>
+
+        <strong>
+            Статус:
+        </strong>
+
+
+        <span th:if="${order.status == 'NEW'}"
+              class="badge bg-warning text-dark">
+
+            Новый заказ
+
+        </span>
+
+
+        <span th:if="${order.status == 'PAID'}"
+              class="badge bg-success">
+
+            Оплачен
+
+        </span>
+
+
+        <span th:if="${order.status == 'PROCESSING'}"
+              class="badge bg-primary">
+
+            В обработке
+
+        </span>
+
+
+        <span th:if="${order.status == 'SHIPPED'}"
+              class="badge bg-info text-dark">
+
+            Передан в доставку
+
+        </span>
+
+
+        <span th:if="${order.status == 'COMPLETED'}"
+              class="badge bg-success">
+
+            Выполнен
+
+        </span>
+
+
+        <span th:if="${order.status == 'CANCELLED'}"
+              class="badge bg-danger">
+
+            Отменён
+
+        </span>
+
+
+        <span th:if="${order.status != 'NEW'
+                      and order.status != 'PAID'
+                      and order.status != 'PROCESSING'
+                      and order.status != 'SHIPPED'
+                      and order.status != 'COMPLETED'
+                      and order.status != 'CANCELLED'}"
+              class="badge bg-secondary"
+              th:text="${order.status}">
+
+            STATUS
+
+        </span>
+
+    </p>
+
+</div>
+
+
+<!-- =====================================================
+     ТОВАРЫ В ЗАКАЗЕ
+     ===================================================== -->
+
+<h4>
+    Товары в заказе
+</h4>
+
+
+<table class="table table-bordered table-striped">
+
+    <thead>
+
+        <tr>
+
+            <th>
+                Название
+            </th>
+
+            <th>
+                Производитель
+            </th>
+
+            <th>
+                Категория
+            </th>
+
+            <th>
+                Цена
+            </th>
+
+            <th>
+                Количество
+            </th>
+
+            <th>
+                Сумма
+            </th>
+
+        </tr>
+
+    </thead>
+
+
+    <tbody>
+
+        <tr th:each="item : ${order.items}">
+
+
+            <!-- НАЗВАНИЕ -->
+
+            <td>
+
+                <span th:if="${item.product != null}"
+                      th:text="${item.product.name}">
+
+                    Название товара
+
+                </span>
+
+                <span th:if="${item.product == null}"
+                      class="text-muted">
+
+                    Товар отсутствует
+
+                </span>
+
+            </td>
+
+
+            <!-- ПРОИЗВОДИТЕЛЬ -->
+
+            <td>
+
+                <span th:if="${item.product != null
+                              and item.product.brand != null}"
+                      th:text="${item.product.brand.name}">
+
+                    Производитель
+
+                </span>
+
+                <span th:if="${item.product == null
+                              or item.product.brand == null}"
+                      class="text-muted">
+
+                    Не указан
+
+                </span>
+
+            </td>
+
+
+            <!-- КАТЕГОРИЯ -->
+
+            <td>
+
+                <span th:if="${item.product != null
+                              and item.product.category != null}"
+                      th:text="${item.product.category.name}">
+
+                    Категория
+
+                </span>
+
+                <span th:if="${item.product == null
+                              or item.product.category == null}"
+                      class="text-muted">
+
+                    Не указана
+
+                </span>
+
+            </td>
+
+
+            <!-- ЦЕНА -->
+
+            <td>
+
+                <span th:text="${#numbers.formatDecimal(item.price, 1, 2) + ' руб.'}">
+
+                    0.00 руб.
+
+                </span>
+
+            </td>
+
+
+            <!-- КОЛИЧЕСТВО -->
+
+            <td>
+
+                <span th:text="${item.quantity}">
+                    1
+                </span>
+
+                шт.
+
+            </td>
+
+
+            <!-- СУММА -->
+
+            <td>
+
+                <strong th:text="${#numbers.formatDecimal(item.totalPrice, 1, 2) + ' руб.'}">
+
+                    0.00 руб.
+
+                </strong>
+
+            </td>
+
+        </tr>
+
+    </tbody>
+
+</table>
+
+
+<!-- =====================================================
+     ИТОГО
+     ===================================================== -->
+
+<div class="text-end mb-4">
+
+    <strong>
+        Итого:
+    </strong>
+
+    <strong th:text="${#numbers.formatDecimal(order.totalPrice, 1, 2) + ' руб.'}">
+
+        0.00 руб.
+
+    </strong>
+
+</div>
+
+
+<!-- =====================================================
+     ДЕЙСТВИЯ
+     ===================================================== -->
+
+<div class="mt-4">
+
+    <!-- НАЗАД -->
+
+    <a class="btn btn-secondary"
+       th:href="@{/orders}">
+
+        ← Назад к заказам
+
+    </a>
+
+
+    <!-- РЕДАКТИРОВАТЬ -->
+
+    <a sec:authorize="hasRole('ADMIN')"
+       class="btn btn-warning ms-2"
+       th:href="@{/orders/edit/{id}(id=${order.id})}">
+
+        ✏ Редактировать
+
+    </a>
+
+
+    <!-- УДАЛИТЬ -->
+
+    <a sec:authorize="hasRole('ADMIN')"
+       th:if="${order.status == 'COMPLETED'
+               or order.status == 'CANCELLED'}"
+       class="btn btn-danger ms-2"
+       th:href="@{/orders/delete/{id}(id=${order.id})}"
+       onclick="return confirm('Удалить заказ №' + [[${order.id}]] + '?');">
+
+        🗑 Удалить
+
+    </a>
+
+</div>
+
+
+</body>
+
+</html>

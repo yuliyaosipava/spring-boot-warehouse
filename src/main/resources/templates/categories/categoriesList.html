@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::body}, 'categories')}">
+
+<body>
+
+<h2>Категории</h2>
+
+<div class="row">
+
+    <div class="col-md-4 mb-4" th:each="category : ${categories}">
+
+        <div class="card h-100">
+            <div class="card-body">
+
+                <h5 class="card-title"
+                    th:text="${category.name}">
+                    Категория
+                </h5>
+
+                <p class="card-text"
+                   th:text="${category.description}">
+                    Описание категории
+                </p>
+
+                <a th:href="@{/categories/{id}(id=${category.id})}"
+                   class="btn btn-primary">
+                    Подробнее
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<div th:if="${#lists.isEmpty(categories)}"
+     class="alert alert-info">
+    Категории пока отсутствуют.
+</div>
+
+</body>
+</html>

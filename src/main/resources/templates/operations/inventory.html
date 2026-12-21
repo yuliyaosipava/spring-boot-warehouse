@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::body}, 'inventory')}">
+
+<body>
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Инвентаризация</h2>
+
+    <div th:if="${successMessage}"
+         class="alert alert-success"
+         th:text="${successMessage}">
+    </div>
+
+    <div th:if="${errorMessage}"
+         class="alert alert-danger"
+         th:text="${errorMessage}">
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+
+            <form th:action="@{/inventory}" method="post">
+
+                <div class="mb-3">
+                    <label for="productId" class="form-label">
+                        Товар
+                    </label>
+
+                    <select id="productId"
+                            name="productId"
+                            class="form-select"
+                            required>
+
+                        <option value="">Выберите товар</option>
+
+                        <option th:each="product : ${products}"
+                                th:value="${product.id}"
+                                th:text="${product.article + ' — ' + product.name}">
+                        </option>
+
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="actualQuantity" class="form-label">
+                        Фактическое количество на складе
+                    </label>
+
+                    <input type="number"
+                           id="actualQuantity"
+                           name="actualQuantity"
+                           class="form-control"
+                           min="0"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="note" class="form-label">
+                        Примечание
+                    </label>
+
+                    <textarea id="note"
+                              name="note"
+                              class="form-control"
+                              rows="3"
+                              placeholder="Например: результаты плановой инвентаризации">
+                    </textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Сохранить результаты инвентаризации
+                </button>
+
+                <a th:href="@{/stock}" class="btn btn-secondary ms-2">
+                    К остаткам
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

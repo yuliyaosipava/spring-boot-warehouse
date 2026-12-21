@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::body}, 'stock')}">
+
+<body>
+
+    <h2 class="mb-4">Складские остатки</h2>
+
+    <div class="card">
+        <div class="card-body">
+
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>Артикул</th>
+                        <th>Наименование товара</th>
+                        <th>Категория</th>
+                        <th>Бренд</th>
+                        <th>Остаток, шт.</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="product : ${products}">
+                        <td th:text="${product.article}"></td>
+                        <td th:text="${product.name}"></td>
+                        <td th:text="${product.category}"></td>
+                        <td th:text="${product.brand}"></td>
+                        <td>
+                            <span class="badge bg-primary"
+                                  th:text="${stockQuantities[product.id] != null
+                                      ? stockQuantities[product.id] : 0}">
+                                0
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(products)}">
+                        <td colspan="5" class="text-center">
+                            Товары отсутствуют
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <a th:href="@{/operations/receipt}"
+               class="btn btn-primary">
+                Оформить поступление
+            </a>
+
+        </div>
+    </div>
+
+</body>
+</html>

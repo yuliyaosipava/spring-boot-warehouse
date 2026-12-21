@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{fragments/layout :: layout(~{::body}, 'cart')}">
+
+<body>
+
+    <h2>Корзина</h2>
+
+
+    <!-- =====================================================
+         ЕСЛИ КОРЗИНА НЕ ПУСТА
+         ===================================================== -->
+
+    <div th:if="${products != null and !products.isEmpty()}">
+
+        <table class="table table-striped table-bordered">
+
+            <thead>
+
+                <tr>
+                    <th>Товар</th>
+                    <th>Производитель</th>
+                    <th>Категория</th>
+                    <th>Цена</th>
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                <tr th:each="product : ${products}">
+
+                    <!-- НАЗВАНИЕ -->
+
+                    <td>
+
+                        <a th:href="@{/products/{id}(id=${product.id})}"
+                           th:text="${product.name}">
+
+                            Название товара
+
+                        </a>
+
+                    </td>
+
+
+                    <!-- ПРОИЗВОДИТЕЛЬ -->
+
+                    <td>
+
+                        <span th:if="${product.brand != null}"
+                              th:text="${product.brand.name}">
+
+                            Производитель
+
+                        </span>
+
+                        <span th:if="${product.brand == null}"
+                              class="text-muted">
+
+                            Не указан
+
+                        </span>
+
+                    </td>
+
+
+                    <!-- КАТЕГОРИЯ -->
+
+                    <td>
+
+                        <span th:if="${product.category != null}"
+                              th:text="${product.category.name}">
+
+                            Категория
+
+                        </span>
+
+                        <span th:if="${product.category == null}"
+                              class="text-muted">
+
+                            Не указана
+
+                        </span>
+
+                    </td>
+
+
+                    <!-- ЦЕНА -->
+
+                    <td>
+
+                        <strong th:text="${product.price + ' руб.'}">
+
+                            0.00 руб.
+
+                        </strong>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+
+        <!-- =================================================
+             КНОПКИ
+             ================================================= -->
+
+        <div class="mt-3">
+
+
+            <!-- =============================================
+                 ОФОРМИТЬ ЗАКАЗ
+                 ============================================= -->
+
+            <a sec:authorize="hasRole('USER')"
+               th:href="@{/cart/checkout}"
+               class="btn btn-success">
+
+                Оформить заказ
+
+            </a>
+
+
+            <!-- =============================================
+                 ОЧИСТИТЬ КОРЗИНУ
+                 ============================================= -->
+
+            <a class="btn btn-danger ms-2"
+               th:href="@{/cart/clear}"
+               onclick="return confirm('Очистить корзину?');">
+
+                Очистить корзину
+
+            </a>
+
+
+            <!-- =============================================
+                 ПРОДОЛЖИТЬ ПОКУПКИ
+                 ============================================= -->
+
+            <a class="btn btn-secondary ms-2"
+               th:href="@{/products}">
+
+                ← Продолжить покупки
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         ЕСЛИ КОРЗИНА ПУСТА
+         ===================================================== -->
+
+    <div th:if="${products == null or products.isEmpty()}"
+         class="alert alert-info">
+
+        <p class="mb-3">
+            Корзина пуста.
+        </p>
+
+        <a class="btn btn-primary"
+           th:href="@{/products}">
+
+            Перейти к товарам
+
+        </a>
+
+    </div>
+
+</body>
+
+</html>

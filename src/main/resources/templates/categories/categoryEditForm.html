@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::body}, 'categories')}">
+
+<body>
+
+    <h2>Редактирование категории</h2>
+
+    <form th:action="@{/categories/update/{id}(id=${category.id})}" method="post">
+
+        <div class="mb-3">
+            <label for="name" class="form-label">
+                Название категории
+            </label>
+
+            <input id="name" name="name" class="form-control" type="text" th:value="${category.name}" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="description" class="form-label">
+                Описание
+            </label>
+
+            <textarea id="description" name="description" class="form-control" rows="4"
+                th:text="${category.description}"></textarea>
+        </div>
+
+        <button class="btn btn-success" type="submit">
+            Сохранить
+        </button>
+
+        <a class="btn btn-secondary" th:href="@{/categories}">
+            Отмена
+        </a>
+
+    </form>
+
+</body>
+
+</html>

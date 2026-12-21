@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::body}, 'products')}">
+
+<body>
+
+    <h2 class="mb-4">Редактирование товара</h2>
+
+    <div th:if="${errorMessage}"
+         class="alert alert-danger"
+         th:text="${errorMessage}">
+    </div>
+
+    <form th:action="@{/products/update/{id}(id=${product.id})}"
+          method="post">
+
+        <!-- Артикул -->
+        <div class="mb-3">
+            <label for="article" class="form-label">Артикул</label>
+
+            <input type="text"
+                   id="article"
+                   name="article"
+                   class="form-control"
+                   th:value="${product.article}"
+                   maxlength="50"
+                   required>
+        </div>
+
+        <!-- Название -->
+        <div class="mb-3">
+            <label for="name" class="form-label">Название товара</label>
+
+            <input type="text"
+                   id="name"
+                   name="name"
+                   class="form-control"
+                   th:value="${product.name}"
+                   maxlength="100"
+                   required>
+        </div>
+
+        <!-- Описание -->
+        <div class="mb-3">
+            <label for="description" class="form-label">Описание</label>
+
+            <textarea id="description"
+                      name="description"
+                      class="form-control"
+                      rows="4"
+                      th:text="${product.description}">
+            </textarea>
+        </div>
+
+        <!-- Цена -->
+        <div class="mb-3">
+            <label for="price" class="form-label">Цена, руб.</label>
+
+            <input type="number"
+                   id="price"
+                   name="price"
+                   class="form-control"
+                   step="0.01"
+                   min="0"
+                   th:value="${product.price}"
+                   required>
+        </div>
+
+        <!-- Категория -->
+        <div class="mb-3">
+            <label for="category" class="form-label">Категория</label>
+
+            <input type="text"
+                   id="category"
+                   name="category"
+                   class="form-control"
+                   th:value="${product.category}"
+                   maxlength="50">
+        </div>
+
+        <!-- Бренд -->
+        <div class="mb-3">
+            <label for="brand" class="form-label">Бренд</label>
+
+            <input type="text"
+                   id="brand"
+                   name="brand"
+                   class="form-control"
+                   th:value="${product.brand}"
+                   maxlength="50">
+        </div>
+
+        <!-- Изображение -->
+        <div class="mb-3">
+            <label for="imageUrl" class="form-label">
+                URL изображения
+            </label>
+
+            <input type="text"
+                   id="imageUrl"
+                   name="imageUrl"
+                   class="form-control"
+                   th:value="${product.imageUrl}"
+                   maxlength="500">
+        </div>
+
+        <!-- Страна -->
+        <div class="mb-3">
+            <label for="countryOfOrigin" class="form-label">
+                Страна производства
+            </label>
+
+            <input type="text"
+                   id="countryOfOrigin"
+                   name="countryOfOrigin"
+                   class="form-control"
+                   th:value="${product.countryOfOrigin}"
+                   maxlength="100">
+        </div>
+
+        <!-- Акционный товар -->
+        <div class="form-check mb-4">
+            <input type="checkbox"
+                   id="promotion"
+                   name="promotion"
+                   class="form-check-input"
+                   value="true"
+                   th:checked="${product.promotion}">
+
+            <label for="promotion" class="form-check-label">
+                Акционный товар
+            </label>
+        </div>
+
+        <hr>
+
+        <button type="submit" class="btn btn-success">
+            Сохранить изменения
+        </button>
+
+        <a class="btn btn-secondary"
+           th:href="@{/products/{id}(id=${product.id})}">
+            Отмена
+        </a>
+
+    </form>
+
+</body>
+</html>
